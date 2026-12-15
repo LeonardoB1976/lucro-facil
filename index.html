@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <meta name="theme-color" content="#073b91">
+  <meta name="theme-color" content="#2458bf">
+  <meta name="application-name" content="Lucro Fácil">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Lucro Fácil">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <meta name="description" content="Lucro Fácil: calculadora inteligente de preços, margens e lucros.">
   <title>Lucro Fácil v2.5 | Gestão inteligente de preços</title>
   <style>
@@ -23,28 +25,17 @@
   
 .product-selected{background:#edf5ff!important}.product-selected td{background:#edf5ff}.product-pick{display:inline-flex;vertical-align:middle;align-items:center;margin:0 9px 0 0;cursor:pointer}.product-pick input{width:19px;height:19px;margin:0;accent-color:#2869d8;cursor:pointer}.delete-selection{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 3px 2px;color:#6f7f95;font-size:11px}.delete-btn{border:0;background:#fff0f0;color:#c94d5b;border-radius:8px;padding:9px 13px;font-size:11px;font-weight:750}.delete-btn:disabled{opacity:.45;cursor:not-allowed}@media(max-width:480px){.delete-selection{align-items:stretch;flex-direction:column}.delete-selection .delete-btn{width:100%}}
 
-/* Identidade visual premium azul — versão 2.5 */
-.primary-btn,.secondary-btn,.save-btn,.delete-btn{border-radius:13px;min-height:44px;font-weight:800;letter-spacing:.05px;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;}
-.primary-btn{background:linear-gradient(135deg,#1765c9 0%,#0d438f 100%);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 14px rgba(12,64,137,.24),inset 0 1px 0 rgba(255,255,255,.24);}
-.primary-btn:hover{background:linear-gradient(135deg,#2379e5 0%,#124f9f 100%);box-shadow:0 8px 18px rgba(12,64,137,.30);transform:translateY(-1px);}
-.secondary-btn{background:linear-gradient(135deg,#fff 0%,#eaf2ff 100%);color:#174b91;border:1px solid #bfd3f1;box-shadow:0 3px 9px rgba(26,75,139,.08),inset 0 1px 0 #fff;}
-.secondary-btn:hover{background:linear-gradient(135deg,#f5f9ff 0%,#dceaff 100%);border-color:#8fb4e8;box-shadow:0 5px 12px rgba(26,75,139,.13);transform:translateY(-1px);}
-.nav-btn{border:1px solid transparent;border-radius:12px;transition:background .18s ease,color .18s ease,box-shadow .18s ease;}
-.nav-btn:hover{background:linear-gradient(110deg,#eaf3ff,#f8fbff);color:#174f9e;}
-.nav-btn.active{background:linear-gradient(115deg,#155db7 0%,#0b397c 100%);color:#fff;font-weight:800;box-shadow:0 5px 12px rgba(14,65,132,.20),inset 0 1px 0 rgba(255,255,255,.18);}
-.nav-btn.active .nav-icon{color:#fff;}
-.quick-action{border:1px solid #dce8f8;background:linear-gradient(120deg,#fff 0%,#f0f6ff 100%);box-shadow:0 3px 10px rgba(25,71,131,.06);padding:12px 11px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;}
-.quick-action:hover{background:linear-gradient(120deg,#f7faff 0%,#e4efff 100%);border-color:#b9d0f1;box-shadow:0 6px 14px rgba(25,71,131,.12);transform:translateY(-1px);}
-.quick-icon{background:linear-gradient(145deg,#2879df,#103f86)!important;color:#fff!important;border-radius:11px;box-shadow:0 4px 9px rgba(13,63,133,.20);}
-.quick-action>b{color:#2869bd;}
-.save-btn{background:linear-gradient(135deg,#1765c9 0%,#0d438f 100%);color:#fff;box-shadow:0 6px 14px rgba(12,64,137,.22);}
-.save-btn:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 8px 17px rgba(12,64,137,.27);}
-.save-btn:disabled{background:linear-gradient(135deg,#9bb8dc,#7898c2);color:#f5f8fc;box-shadow:none;}
-.delete-btn{background:linear-gradient(135deg,#fff7f7,#ffe9eb);border:1px solid #f2c9ce;color:#a93645;}
-.icon-btn,.mobile-menu{border:1px solid #d5e3f6;background:linear-gradient(135deg,#fff,#eaf2ff);color:#174b91;}
-button:focus-visible{outline:3px solid rgba(48,126,224,.35);outline-offset:2px;}
-button:active:not(:disabled){transform:translateY(1px);}
-@media(max-width:680px){.primary-btn,.secondary-btn,.save-btn{min-height:43px}.quick-action{padding:11px 9px}.nav-btn.active{box-shadow:0 4px 10px rgba(14,65,132,.16)}}
+/* Menu de saída — adição pontual da cópia */
+.topbar-right{position:relative}
+.exit-menu-area{position:relative;display:inline-flex;align-items:center;margin-left:10px}
+.exit-menu-toggle{width:36px;height:36px;border:1px solid #d8e5fa;border-radius:11px;background:linear-gradient(145deg,#edf4ff,#ffffff);color:#245bb8;font-size:24px;line-height:1;display:grid;place-items:center;box-shadow:0 3px 9px rgba(37,83,151,.09)}
+.exit-menu-toggle:focus-visible,.exit-menu-item:focus-visible{outline:3px solid #8eb4f6;outline-offset:2px}
+.exit-menu-dropdown{display:none;position:absolute;right:0;top:calc(100% + 9px);min-width:150px;padding:6px;background:#fff;border:1px solid #dce7f8;border-radius:12px;box-shadow:0 12px 28px rgba(30,65,120,.16);z-index:30}
+.exit-menu-dropdown.open{display:block}
+.exit-menu-item{width:100%;border:0;border-radius:8px;background:#fff;color:#b44754;text-align:left;padding:11px 12px;font-size:13px;font-weight:750}
+.exit-menu-item:hover{background:#fff2f3}
+@media(max-width:680px){.topbar{padding-left:15px;padding-right:15px}.topbar-right{gap:6px}.topbar-right>span:not(.status-dot){display:none}.exit-menu-area{margin-left:2px}}
+
 </style>
 </head>
 <body>
@@ -84,7 +75,7 @@ button:active:not(:disabled){transform:translateY(1px);}
       </nav>
       <div class="sidebar-bottom">
         <div class="tip-card"><span class="tip-icon">✦</span><strong>Venda com inteligência</strong><p>Conheça seus números antes de definir seus preços.</p></div>
-        <span class="version-label">LUCRO FÁCIL · VERSÃO 2.5</span>
+        <span class="version-label">LUCRO FÁCIL · VERSÃO 2.3</span>
       </div>
     </aside>
     <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
@@ -92,7 +83,7 @@ button:active:not(:disabled){transform:translateY(1px);}
       <header class="topbar">
         <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
         <div class="topbar-title"><span class="eyebrow">SEU NEGÓCIO, SOB CONTROLE</span><strong id="topTitle">Visão geral</strong></div>
-        <div class="topbar-right"><span class="status-dot"></span><span>Seus dados ficam neste dispositivo</span></div>
+        <div class="topbar-right"><span class="status-dot"></span><span>Seus dados ficam neste dispositivo</span><div class="exit-menu-area" id="topbarExitMenu"><button class="exit-menu-toggle" id="exitMenuToggle" type="button" aria-label="Abrir menu de opções" aria-expanded="false" aria-controls="exitMenuDropdown">⋮</button><div class="exit-menu-dropdown" id="exitMenuDropdown"><button class="exit-menu-item" id="exitAppButton" type="button">↪ Sair</button></div></div></div>
       </header>
       <div class="content">
         <section class="page active" id="page-inicio">
@@ -383,12 +374,34 @@ button:active:not(:disabled){transform:translateY(1px);}
 
 
 <script>
-if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("service_worker.js").catch(err => console.warn("Service Worker não registrado:", err));
+(() => {
+  "use strict";
+  const toggle = document.getElementById("exitMenuToggle");
+  const dropdown = document.getElementById("exitMenuDropdown");
+  const exitButton = document.getElementById("exitAppButton");
+  if (!toggle || !dropdown || !exitButton) return;
+  function closeMenu() { dropdown.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const open = !dropdown.classList.contains("open");
+    dropdown.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
   });
-}
+  document.addEventListener("click", (event) => { if (!event.target.closest("#topbarExitMenu")) closeMenu(); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
+  exitButton.addEventListener("click", () => {
+    closeMenu();
+    if (window.confirm("Deseja sair do Lucro Fácil?")) {
+      window.close();
+    }
+  });
+})();
 </script>
 
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(err => console.warn("Não foi possível ativar o modo instalado/offline:", err)); });
+}
+</script>
 </body>
 </html>

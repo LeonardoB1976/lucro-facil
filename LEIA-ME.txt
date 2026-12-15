@@ -1,17 +1,26 @@
-LUCRO FÁCIL — PACOTE PWA
+LUCRO FÁCIL — PACOTE PWA v2.5
 
-Arquivos para publicar no Firebase Hosting:
+Este pacote prepara o aplicativo para instalação pelo Google Chrome e funcionamento offline básico.
+
+ARQUIVOS QUE PRECISAM FICAR JUNTOS NO MESMO LOCAL DO SITE:
 - index.html
 - manifest.json
-- service_worker.js
-- icon-192.png
-- icon-512.png
+- sw.js
+- pasta icons/ com icon-192.png e icon-512.png
 
-Identidade aprovada:
-Título: Lucro Fácil
-Subtítulo: Gestão inteligente de preços
-Frase: Calcule melhor. Venda com inteligência.
+PUBLICAÇÃO:
+Envie TODOS esses arquivos e a pasta icons para a mesma pasta pública do projeto Firebase Hosting.
+Não publique apenas o index.html: o manifesto, o service worker e os ícones também são necessários.
+O endereço precisa abrir por HTTPS.
 
-O arquivo original Lucro_Facil_v2.5_Azul_Premium.html foi preservado como referência.
-A publicação deve usar o conteúdo desta pasta (index.html como página inicial).
-O Service Worker exige HTTPS ou localhost para funcionar.
+INSTALAÇÃO NO ANDROID:
+1. Abra o endereço publicado no Google Chrome.
+2. Aguarde o carregamento completo.
+3. Abra o menu de três pontos do Chrome.
+4. Procure “Instalar app” ou “Adicionar à tela inicial”. O texto pode variar conforme a versão do Chrome.
+
+OBSERVAÇÕES:
+- O pacote preserva o menu interno ⋮ > Sair.
+- O PIN e os dados locais continuam armazenados no navegador/dispositivo; instalar em outro aparelho não transfere automaticamente os dados.
+- O modo offline básico é ativado pelo service worker após a primeira visita online.
+- Este pacote ainda NÃO foi publicado no Firebase. A publicação deve ser feita no projeto correto.

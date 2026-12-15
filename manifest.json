@@ -1,27 +1,18 @@
 {
   "id": "./",
-  "name": "Lucro Fácil",
+  "name": "Lucro Fácil — Gestão inteligente de preços",
   "short_name": "Lucro Fácil",
-  "description": "Gestão inteligente de preços. Calcule melhor. Venda com inteligência.",
+  "description": "Calcule melhor. Venda com inteligência.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f7f9fc",
-  "theme_color": "#073b91",
+  "background_color": "#eaf2ff",
+  "theme_color": "#2458bf",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
