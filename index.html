@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="theme-color" content="#073b91">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lucro Fácil">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="description" content="Lucro Fácil: calculadora inteligente de preços, margens e lucros.">
+  <title>Lucro Fácil v2.5 | Gestão inteligente de preços</title>
+  <style>
+:root{--bg:#f7f9fc;--surface:#ffffff;--surface-soft:#fbfcfe;--text:#1b2940;--muted:#77859a;--line:#eaf0f6;--blue:#3978e8;--blue-dark:#2864d2;--green:#16a477;--green-soft:#eaf8f3;--violet:#8067dc;--shadow:0 5px 20px rgba(25,48,82,.045);--radius:17px;}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px}button,input,select{font:inherit}button{cursor:pointer}.app-shell{min-height:100vh;display:flex}.sidebar{width:248px;background:#fff;border-right:1px solid var(--line);padding:25px 17px 18px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);padding:2px 8px 34px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#4388f4,#2f69d9);color:#fff;display:grid;place-items:center;font-weight:850;font-size:15px;box-shadow:0 6px 14px #3978e82b}.brand-copy{display:grid;gap:3px}.brand-copy strong{font-size:17px;letter-spacing:-.5px}.brand-copy small{font-size:8px;letter-spacing:1.2px;color:#8b98aa;font-weight:800}.sidebar-label,.section-kicker{font-size:9px;letter-spacing:1.25px;color:#9aa6b6;font-weight:850}.sidebar-label{padding:0 11px 12px}.nav-menu{display:grid;gap:5px}.nav-btn{height:44px;border:0;background:transparent;color:#718096;border-radius:11px;text-align:left;padding:0 12px;display:flex;align-items:center;gap:12px;font-weight:650;transition:.18s}.nav-btn:hover{background:#f5f8fd;color:var(--blue)}.nav-btn.active{background:#edf4ff;color:var(--blue);font-weight:800}.nav-icon{width:20px;text-align:center;font-size:19px}.sidebar-bottom{margin-top:auto}.tip-card{background:#f5f8ff;border:1px solid #e8effb;padding:15px;border-radius:14px}.tip-icon{color:var(--blue);font-size:19px}.tip-card strong{display:block;margin:8px 0 5px;font-size:12px}.tip-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}.version-label{display:block;color:#aab4c1;font-size:9px;font-weight:750;letter-spacing:.8px;padding:17px 5px 0}.main-area{min-width:0;flex:1;display:flex;flex-direction:column}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.topbar-title{display:grid;gap:3px}.eyebrow{font-size:9px;color:#9aa6b6;font-weight:850;letter-spacing:1.1px}.topbar-title strong{font-size:17px}.topbar-right{font-size:11px;color:#8996a8;display:flex;align-items:center;gap:8px}.status-dot,.pill-dot{width:7px;height:7px;border-radius:50%;background:#20b486;display:inline-block}.mobile-menu{display:none;border:0;background:#f1f5fb;border-radius:10px;padding:9px 12px;color:var(--text);box-shadow:0 1px 3px #1b29400a}.sidebar-backdrop{display:none}.content{width:min(1160px,100%);margin:0 auto;padding:34px 34px 26px;flex:1}.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.welcome-row,.heading-with-action{display:flex;align-items:center;justify-content:space-between;gap:20px}.welcome h1,.page-heading h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1.2px;margin:12px 0 7px;line-height:1.15}.welcome h1 span{color:var(--blue)}.muted{color:var(--muted);line-height:1.6;margin:0}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:7px 10px;background:#edf7f4;color:#269875;font-size:9px;letter-spacing:.8px;font-weight:850}.primary-btn,.secondary-btn{border:0;border-radius:11px;min-height:43px;padding:0 17px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.18s}.primary-btn{background:var(--blue);color:#fff;box-shadow:0 5px 13px #3978e82b}.primary-btn:hover{background:var(--blue-dark);transform:translateY(-1px)}.primary-btn span{font-size:18px}.secondary-btn{background:#f2f5f9;color:#536176;border:1px solid #e8edf3}.secondary-btn:hover{background:#eaf0f8}.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:27px 0}.stat-card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.stat-card{padding:18px 20px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:#7c899b;font-size:11px;font-weight:650}.stat-card>strong{display:block;font-size:26px;letter-spacing:-.8px;margin:12px 0 4px}.stat-card>small{color:#a0aaba;font-size:10px}.stat-icon,.quick-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px}.blue{background:#edf4ff;color:#3978e8}.violet{background:#f2efff;color:#8067dc}.green{background:#e9f8f2;color:#16a477}.home-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:15px}.panel{padding:21px}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-heading h2,.info-panel h2,.backup-panel h2{font-size:16px;letter-spacing:-.35px;margin:5px 0 0}.heading-symbol{color:#93a8c7;font-size:22px}.quick-actions{display:grid;gap:5px}.quick-action{width:100%;border:0;background:transparent;border-radius:12px;display:flex;align-items:center;text-align:left;gap:12px;padding:11px 8px;color:var(--text)}.quick-action:hover{background:#f7f9fc}.quick-action>span:nth-child(2){display:grid;gap:4px;flex:1}.quick-action strong{font-size:12px}.quick-action small{font-size:10px;color:#95a1b1}.quick-action>b{font-size:21px;color:#a7b1bf;font-weight:400}.info-panel{background:linear-gradient(140deg,#f2f7ff,#fbfdff);position:relative;overflow:hidden;border-color:#e8effa}.info-badge{font-size:9px;color:var(--blue);font-weight:850;letter-spacing:1px}.bulb{position:absolute;right:22px;top:14px;color:#c7d8f4;font-size:52px}.info-panel h2{max-width:260px;font-size:18px;line-height:1.35;margin:22px 0 10px}.info-panel p{max-width:320px;color:#78879b;line-height:1.65;font-size:11px}.text-btn{border:0;background:transparent;padding:0;color:var(--blue);font-weight:750;font-size:11px;margin-top:15px}.text-btn span{font-size:16px;margin-left:4px}.recent-panel{margin-top:15px}.empty-state{display:grid;justify-items:center;text-align:center;padding:35px 12px;color:#91a0b2}.empty-state>span{font-size:27px;margin-bottom:8px}.empty-state strong{font-size:12px;color:#627187}.empty-state p{font-size:11px;margin:5px 0}.empty-state.compact{padding:20px}.page-heading{margin-bottom:24px}.page-heading h1{margin-top:7px}.calculator-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.8fr);gap:17px;align-items:start}.form-panel{padding:23px}.step-tag{background:#f1f5fb;color:#8a98aa;border-radius:7px;padding:6px 8px;font-size:9px;font-weight:800;letter-spacing:.7px}label{display:block;font-size:11px;font-weight:750;color:#536176;margin:17px 0 7px}.optional{color:#a5afbc;font-weight:500;margin-left:4px}input,select{width:100%;height:43px;border:1px solid #e4eaf1;border-radius:10px;background:#fbfcfe;color:var(--text);padding:0 12px;outline:none;transition:.15s}input:focus,select:focus{border-color:#8eb4f6;box-shadow:0 0 0 3px #3978e814;background:#fff}input::placeholder{color:#b2bdca}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field-grid.three{grid-template-columns:1.3fr 1fr 1fr}.field-grid label{margin-top:16px}.input-wrap{height:43px;display:flex;align-items:center;border:1px solid #e4eaf1;border-radius:10px;background:#fbfcfe;padding:0 11px;gap:7px;color:#94a1b2;font-size:11px}.input-wrap:focus-within{border-color:#8eb4f6;box-shadow:0 0 0 3px #3978e814;background:#fff}.input-wrap input{height:39px;border:0;box-shadow:none!important;background:transparent;padding:0;min-width:0}.percent-wrap input{padding-left:11px}.segmented{display:flex;gap:4px;padding:4px;border-radius:11px;background:#f1f4f8}.segment{flex:1;border:0;border-radius:8px;background:transparent;padding:9px 7px;color:#8290a2;font-size:10px;font-weight:750}.segment.active{background:#fff;color:var(--blue);box-shadow:0 2px 6px #243b5b12}.form-actions{display:flex;gap:9px;margin-top:22px}.wide{flex:1}.form-note{font-size:9px;color:#9aa6b6;line-height:1.55;margin:15px 0 0}.result-panel{background:linear-gradient(150deg,#fff,#f5fbf9);border:1px solid #e2f0eb;border-radius:var(--radius);padding:23px;box-shadow:var(--shadow);position:sticky;top:95px}.result-top{display:flex;justify-content:space-between;align-items:center}.result-label{font-size:9px;letter-spacing:1px;font-weight:850;color:#77988d}.result-check{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#e4f6ee;color:#19a477}.result-caption{font-size:11px;color:#81968e;margin:24px 0 5px}.big-price{font-size:clamp(30px,4vw,39px);letter-spacing:-1.5px;color:#14966f}.result-divider{height:1px;background:#e5eee9;margin:21px 0}.result-line{display:flex;justify-content:space-between;gap:10px;margin:14px 0;color:#819087;font-size:11px}.result-line strong{color:#34483f;font-size:11px}.result-line .profit-text{color:#15966e}.save-btn{width:100%;height:43px;border:0;border-radius:10px;background:#dcefe8;color:#13845f;font-weight:800;margin-top:13px}.save-btn:disabled{opacity:.5;cursor:not-allowed}.result-footnote{font-size:9px;color:#9aaa9f;text-align:center;line-height:1.5;margin:12px 0 0}.table-panel{padding:20px}.search-input{max-width:210px;height:37px;font-size:11px}.product-form-panel{margin-bottom:15px}.product-heading-actions{margin:0;flex-wrap:wrap;justify-content:flex-end}.product-heading-actions .primary-btn,.product-heading-actions .secondary-btn{white-space:nowrap}.icon-btn{border:0;background:#f1f4f8;border-radius:8px;width:30px;height:30px;font-size:20px;color:#758399}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:530px}th{text-align:left;font-size:9px;color:#9aa6b6;letter-spacing:.7px;font-weight:850;padding:12px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #f0f3f7;font-size:11px;color:#59677b}td strong{color:#27364c}.table-empty{text-align:center;padding:30px 12px;color:#98a5b5;font-size:11px}.delete-btn{border:0;background:#fff0f0;color:#d16c6c;border-radius:7px;padding:6px 9px;font-size:10px}.report-stats{margin-top:0}.report-panel,.report-detail-panel{margin-bottom:15px}.report-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.summary-tile{background:#f7f9fc;border:1px solid #edf1f6;border-radius:12px;padding:15px}.summary-tile span{display:block;color:#8794a5;font-size:10px;margin-bottom:6px}.summary-tile strong{font-size:17px}.detail-count{white-space:nowrap;background:#edf4ff;color:#3978e8;border-radius:20px;padding:7px 10px;font-size:10px;font-weight:800}.report-table-wrap{border:1px solid var(--line);border-radius:10px}.report-detail-table{min-width:1050px}.report-detail-table th{background:#f8fafd;white-space:nowrap}.report-detail-table td{white-space:nowrap}.report-detail-table td:nth-child(2){white-space:normal;min-width:190px;max-width:260px}.report-profit{color:#15966e;font-weight:800}.backup-panel{display:flex;align-items:center;justify-content:space-between;gap:15px}.backup-panel p{font-size:11px;margin-top:6px}.backup-actions{display:flex;gap:8px;flex-shrink:0}.import-label{cursor:pointer}.app-footer{text-align:center;padding:18px 10px 22px;color:#a0abba;font-size:10px}.app-footer span{padding:0 5px;color:#c3ccd7}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#20334d;color:white;padding:11px 17px;border-radius:10px;font-size:11px;box-shadow:0 8px 24px #15253b30;opacity:0;pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:900px){.sidebar{width:218px}.content{padding:27px 22px}.topbar{padding:0 22px}.calculator-layout{grid-template-columns:1fr}.result-panel{position:static}.home-grid{grid-template-columns:1fr 1fr}}@media(max-width:680px){.sidebar{position:fixed;z-index:25;left:-270px;top:0;bottom:0;width:250px;box-shadow:10px 0 30px #1a2a4015;transition:left .22s}.sidebar.open{left:0}.sidebar-backdrop{display:block;position:fixed;inset:0;z-index:20;background:rgba(25,42,66,.20);backdrop-filter:blur(1.5px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.sidebar-backdrop.show{opacity:1;visibility:visible}.mobile-menu{display:block}.topbar{height:65px;padding:0 15px;justify-content:flex-start;gap:12px}.topbar-right{margin-left:auto;font-size:0}.topbar-right .status-dot{width:8px;height:8px}.content{padding:23px 14px}.welcome-row,.heading-with-action{align-items:flex-start;flex-direction:column}.welcome-row>.primary-btn{width:100%}.welcome h1,.page-heading h1{font-size:27px}.stats-grid{grid-template-columns:1fr;gap:9px;margin:19px 0}.stat-card{padding:14px 16px}.stat-card>strong{font-size:23px;margin:7px 0 2px}.home-grid{grid-template-columns:1fr}.panel{padding:17px;border-radius:15px}.field-grid,.field-grid.three{grid-template-columns:1fr;gap:0}.form-panel{padding:17px}.form-actions{flex-direction:column}.form-actions button{width:100%}.search-input{max-width:145px}.table-panel .panel-heading{align-items:flex-start;flex-wrap:wrap}.report-summary{grid-template-columns:1fr 1fr}.backup-panel{align-items:flex-start;flex-direction:column}.backup-actions{width:100%}.backup-actions>*{flex:1}.page-heading{margin-bottom:18px}.calculator-layout{gap:12px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}body{font-size:16px}label{font-size:15px}input,select{font-size:16px;min-height:44px}button{font-size:15px}.muted,.form-note,.result-footnote{font-size:14px}.table-wrap th{font-size:12px}.table-wrap td{font-size:14px}@media(max-width:680px){body{font-size:16px}.content{padding:22px 14px}.page-heading p,.muted{font-size:15px}label{font-size:15px}.table-wrap th{font-size:12px}.table-wrap td{font-size:14px}.result-line{font-size:15px}.result-footnote,.form-note{font-size:14px;line-height:1.5}}@media screen{#recentList{display:block;width:100%;min-width:0;text-align:left;}#recentList .table-wrap{width:100%;max-width:100%;overflow-x:hidden;}#recentList .table-wrap table{width:100%;min-width:0!important;table-layout:fixed;}#recentList .table-wrap th{font-size:10px;padding:9px 5px;white-space:normal;overflow-wrap:anywhere;}#recentList .table-wrap td{font-size:12px;padding:10px 5px;white-space:normal;vertical-align:top;}#recentList .table-wrap th:first-child,#recentList .table-wrap td:first-child{width:48%;max-width:none;}#recentList .table-wrap th:nth-child(2),#recentList .table-wrap td:nth-child(2),#recentList .table-wrap th:nth-child(3),#recentList .table-wrap td:nth-child(3){width:26%;}#recentList .table-wrap td:first-child{overflow-wrap:anywhere;word-break:break-word;}#recentList .table-wrap td:first-child strong{display:block;max-width:100%;font-size:12px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;word-break:break-word;}#page-relatorios .report-detail-table td:nth-child(2){white-space:normal;overflow-wrap:anywhere;}#page-relatorios .report-summary .summary-tile span{font-size:13px;line-height:1.35;}#page-relatorios .report-summary .summary-tile strong{font-size:20px;}#page-relatorios .report-detail-table th{font-size:13px;}#page-relatorios .report-detail-table td{font-size:16px;line-height:1.4;padding:14px 11px;}#page-relatorios .detail-count{font-size:12px;}}.login-shield{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#edf3fc,#f7f9fc 55%,#e9f1ff)}.login-card{width:min(100%,390px);background:#fff;border:1px solid #e4ebf4;border-radius:24px;padding:28px 24px;box-shadow:0 22px 70px rgba(29,55,92,.14);text-align:center}.login-logo{width:58px;height:58px;margin:0 auto 16px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#4388f4,#2f69d9);color:#fff;font-size:21px;font-weight:850;box-shadow:0 8px 18px #3978e82b}.login-card h1{font-size:24px;margin:0 0 8px;color:#172338}.login-card p{font-size:15px;line-height:1.5;color:#718096;margin:0 0 20px}.login-card label{display:block;text-align:left;font-weight:650;margin:12px 0 6px}.login-card input{width:100%;height:50px;border:1px solid #dce5f0;border-radius:12px;padding:0 14px;font-size:20px;letter-spacing:7px;text-align:center;outline:none}.login-card input:focus{border-color:#3978e8;box-shadow:0 0 0 3px #3978e81a}.login-card button{width:100%;margin-top:18px;border:0;border-radius:12px;background:#3978e8;color:#fff;font-weight:750;min-height:48px;font-size:16px}.login-error{min-height:22px;margin-top:12px!important;color:#c43b4b!important;font-size:14px!important}@media print{@page{size:A4 landscape;margin:7mm}html,body{background:#fff!important;color:#172338!important;font-size:8.5pt!important;margin:0!important;padding:0!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sidebar,.topbar,.app-footer,.toast,.no-print,#page-inicio,#page-calculadora,#page-produtos,#page-historico{display:none!important}.app-shell,.main-area,.content{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important}.page{display:none!important;animation:none!important}#page-relatorios{display:block!important;width:100%!important;margin:0!important;padding:0!important}.page-heading{margin:0 0 3mm!important}.page-heading h1{font-size:17pt!important;margin:0 0 1mm!important;line-height:1.1!important}.page-heading .muted{font-size:8pt!important;line-height:1.2!important}.report-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3mm!important;margin:0 0 3mm!important}.stat-card,.panel{box-shadow:none!important;border:1px solid #dce3eb!important;break-inside:avoid!important}.stat-card{padding:2.5mm 3mm!important;border-radius:2.5mm!important}.stat-top{font-size:7.5pt!important}.stat-card>strong{font-size:13pt!important;margin:1mm 0 0!important}.stat-card small{font-size:7pt!important}.panel{padding:3mm!important;border-radius:2.5mm!important}.report-panel{margin:0 0 3mm!important}.panel-heading{margin:0 0 2mm!important;gap:3mm!important}.panel-heading h2{font-size:10pt!important;margin:0!important}.panel-heading p{font-size:7pt!important;margin:1mm 0 0!important}.report-summary{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:2mm!important}.summary-tile{padding:2mm!important;background:#f7f9fc!important;border:1px solid #edf1f6!important;border-radius:2mm!important;break-inside:avoid!important}.summary-tile span{font-size:7.8pt!important;margin-bottom:1mm!important}.summary-tile strong{font-size:9pt!important}.report-detail-panel{break-inside:auto!important;margin:0!important}.report-table-wrap{display:block!important;overflow:visible!important;border:0!important;border-radius:0!important}.report-detail-table{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important}.report-detail-table th{font-size:7.8pt!important;line-height:1.15!important;padding:1.5mm 1mm!important;white-space:normal!important;background:#eef3f9!important;overflow-wrap:anywhere!important}.report-detail-table td{font-size:8.2pt!important;line-height:1.2!important;padding:1.5mm 1mm!important;white-space:normal!important;overflow-wrap:anywhere!important;vertical-align:top!important}.report-detail-table th:nth-child(1),.report-detail-table td:nth-child(1){width:9%!important}.report-detail-table th:nth-child(2),.report-detail-table td:nth-child(2){width:23%!important;min-width:0!important;max-width:none!important}.report-detail-table th:nth-child(3),.report-detail-table td:nth-child(3){width:10%!important}.report-detail-table th:nth-child(4),.report-detail-table td:nth-child(4){width:9%!important}.report-detail-table th:nth-child(5),.report-detail-table td:nth-child(5){width:11%!important}.report-detail-table th:nth-child(6),.report-detail-table td:nth-child(6){width:13%!important}.report-detail-table th:nth-child(7),.report-detail-table td:nth-child(7){width:9%!important}.report-detail-table th:nth-child(8),.report-detail-table td:nth-child(8){width:8%!important}.report-detail-table tr{break-inside:avoid!important;page-break-inside:avoid!important}.report-detail-table thead{display:table-header-group!important}.report-detail-table tfoot{display:table-footer-group!important}.detail-count{font-size:7pt!important;padding:1mm 2mm!important;background:#f1f4f8!important;color:#536176!important}.table-empty{font-size:8pt!important;padding:4mm!important}}:root{--blue:#3978e8;--blue-dark:#245bc2;--shadow:0 5px 18px rgba(35,78,145,.055);}.brand-mark,.login-logo{background:linear-gradient(145deg,#69a8ff 0%,#3978e8 52%,#245bc2 100%);box-shadow:0 6px 16px rgba(45,105,205,.18);}.primary-btn,#pinAction{background:linear-gradient(125deg,#5598fa 0%,#3978e8 48%,#2864d2 100%);box-shadow:0 5px 14px rgba(57,120,232,.18);}.primary-btn:hover,#pinAction:hover{background:linear-gradient(125deg,#3978e8,#204fae);}.nav-btn.active{background:linear-gradient(110deg,#edf4ff,#e4eeff);color:#2864d2;}.segment.active{color:#2864d2;box-shadow:0 2px 8px rgba(40,100,210,.12);}.info-panel{background:linear-gradient(135deg,#edf4ff 0%,#fff 88%);border-color:#e1ebfa;}.result-panel{background:linear-gradient(145deg,#fff 0%,#f0f6ff 100%);border-color:#dce9fc;}.big-price{color:#2864d2;}@media screen{#page-relatorios .report-table-wrap{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:11px;}#page-relatorios .report-detail-table{width:100%;min-width:850px;table-layout:fixed;border-collapse:collapse;}#page-relatorios .report-detail-table th{padding:10px 5px;font-size:12px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;word-break:normal;background:#edf4ff;color:#526783;}#page-relatorios .report-detail-table td{padding:10px 5px;font-size:16px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;word-break:normal;vertical-align:middle;}#page-relatorios .report-detail-table th:nth-child(1),#page-relatorios .report-detail-table td:nth-child(1){width:9%;}#page-relatorios .report-detail-table th:nth-child(2),#page-relatorios .report-detail-table td:nth-child(2){width:17%;min-width:0;max-width:none;white-space:normal;overflow-wrap:anywhere;word-break:break-word;font-size:16px;}#page-relatorios .report-detail-table th:nth-child(3),#page-relatorios .report-detail-table td:nth-child(3){width:11%;}#page-relatorios .report-detail-table th:nth-child(4),#page-relatorios .report-detail-table td:nth-child(4){width:9%;}#page-relatorios .report-detail-table th:nth-child(5),#page-relatorios .report-detail-table td:nth-child(5){width:12%;}#page-relatorios .report-detail-table th:nth-child(6),#page-relatorios .report-detail-table td:nth-child(6){width:15%;}#page-relatorios .report-detail-table th:nth-child(7),#page-relatorios .report-detail-table td:nth-child(7){width:14%;}#page-relatorios .report-detail-table th:nth-child(8),#page-relatorios .report-detail-table td:nth-child(8){width:13%;}}@media screen and (max-width:680px){#page-relatorios .report-table-wrap{border-radius:9px;}#page-relatorios .report-detail-table{min-width:780px;}#page-relatorios .report-detail-table th{font-size:11px;padding:9px 4px;}#page-relatorios .report-detail-table td{font-size:16px;padding:9px 4px;}#page-relatorios .report-detail-table th:nth-child(2),#page-relatorios .report-detail-table td:nth-child(2){font-size:16px;}.panel,.stat-card{box-shadow:0 4px 16px rgba(35,78,145,.05);}}:root{--blue:#3477e8;--blue-dark:#214fae;}body{background:linear-gradient(145deg,#f3f7ff 0%,#f8faff 42%,#eef4ff 100%);background-attachment:fixed;}.sidebar{background:linear-gradient(180deg,#ffffff 0%,#f7faff 100%);}.topbar{background:linear-gradient(100deg,#ffffff 0%,#f5f8ff 100%);}.welcome h1 span{background:linear-gradient(110deg,#6aa8ff 0%,#3477e8 48%,#244fae 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}.stat-card:nth-child(1){background:linear-gradient(135deg,#ffffff 0%,#f0f6ff 100%);border-color:#e1ebfc;}.stat-card:nth-child(2){background:linear-gradient(135deg,#ffffff 0%,#f4f2ff 100%);border-color:#ebe7fc;}.stat-card:nth-child(3){background:linear-gradient(135deg,#ffffff 0%,#eef8ff 100%);border-color:#e0edf9;}.primary-btn,#pinAction{background:linear-gradient(115deg,#68aaff 0%,#397eea 48%,#2458bf 100%);box-shadow:0 7px 17px rgba(48,105,205,.22);}.primary-btn:hover,#pinAction:hover{background:linear-gradient(115deg,#4c91f3 0%,#2e6ed8 55%,#1e4da9 100%);}.info-panel{background:linear-gradient(135deg,#e8f1ff 0%,#f5f8ff 52%,#ffffff 100%);border-color:#dce8fb;}.app-footer{display:grid;justify-items:center;gap:9px;padding:18px 14px 22px;color:#6f82a0;}.footer-product{font-size:11px;letter-spacing:.15px;}.footer-product span{padding:0 6px;color:#a9bad4;}.developer-credit{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:9px 16px;border:1px solid rgba(117,158,224,.24);border-radius:999px;background:linear-gradient(110deg,#edf4ff 0%,#ffffff 52%,#e8f1ff 100%);box-shadow:0 4px 13px rgba(48,91,157,.08);color:#7184a1;font-size:11px;}.developer-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:7px;background:linear-gradient(135deg,#70adff,#2864cb);color:#fff;font-size:12px;}.developer-credit strong{color:#245bb8;font-size:12px;font-weight:850;letter-spacing:.1px;}@media(max-width:680px){.developer-credit{font-size:10px;padding:8px 13px;}.developer-credit strong{font-size:11px;}}:root{--blue:#2869d8;--blue-dark:#194da9;}body{background:radial-gradient(ellipse at 8% 0%,rgba(91,157,255,.20) 0%,rgba(91,157,255,0) 34%),radial-gradient(ellipse at 96% 24%,rgba(54,117,225,.13) 0%,rgba(54,117,225,0) 32%),linear-gradient(145deg,#eaf2ff 0%,#f4f8ff 43%,#e5efff 100%);background-attachment:fixed;}.sidebar{background:linear-gradient(180deg,#e8f1ff 0%,#f4f8ff 38%,#ffffff 100%);border-right-color:#d9e6fb;}.brand-mark,.login-logo,.developer-mark{background:linear-gradient(145deg,#80b8ff 0%,#397fe9 46%,#194da9 100%);box-shadow:0 7px 18px rgba(35,96,190,.25);}.topbar{background:linear-gradient(100deg,#e7f0ff 0%,#f5f8ff 48%,#e6efff 100%);border-bottom-color:#d8e5fa;}.content{background:linear-gradient(180deg,rgba(226,238,255,.25) 0%,rgba(255,255,255,0) 38%);}.welcome{background:linear-gradient(120deg,rgba(214,231,255,.78) 0%,rgba(239,246,255,.72) 48%,rgba(255,255,255,.78) 100%);border:1px solid rgba(135,174,235,.30);border-radius:20px;padding:18px 20px;}.stat-card:nth-child(1){background:linear-gradient(135deg,#dceaff 0%,#f4f8ff 72%,#ffffff 100%);border-color:#cbdffc;}.stat-card:nth-child(2){background:linear-gradient(135deg,#e5e9ff 0%,#f6f7ff 72%,#ffffff 100%);border-color:#d9ddfb;}.stat-card:nth-child(3){background:linear-gradient(135deg,#dff1ff 0%,#f3f9ff 72%,#ffffff 100%);border-color:#cfe6fb;}.panel{border-color:#dce7f8;box-shadow:0 7px 22px rgba(37,83,151,.075);}.info-panel{background:linear-gradient(135deg,#cfe2ff 0%,#e8f1ff 48%,#ffffff 100%);border-color:#c4d9fa;}.result-panel{background:linear-gradient(145deg,#e0edff 0%,#f1f7ff 54%,#ffffff 100%);border-color:#c9dcfa;}.primary-btn,#pinAction{background:linear-gradient(115deg,#79b5ff 0%,#367ee9 43%,#1d51b3 100%);box-shadow:0 7px 19px rgba(35,96,190,.28);}.primary-btn:hover,#pinAction:hover{background:linear-gradient(115deg,#579cf3 0%,#286bd6 52%,#173f91 100%);}.nav-btn.active{background:linear-gradient(105deg,#d6e7ff 0%,#eaf2ff 100%);box-shadow:inset 3px 0 0 #347be5;}.segment.active{background:linear-gradient(135deg,#e0edff 0%,#ffffff 100%);color:#2059b8;}.step-tag,.detail-count{background:linear-gradient(110deg,#dceaff 0%,#eef5ff 100%);color:#245dbb;}.summary-tile{background:linear-gradient(135deg,#e4efff 0%,#f7faff 100%);border-color:#d7e5fa;}.developer-credit{background:linear-gradient(110deg,#d9e9ff 0%,#f3f7ff 48%,#dceaff 100%);border-color:rgba(74,128,207,.34);box-shadow:0 5px 16px rgba(37,83,151,.13);}.developer-credit strong{color:#174da8;}@media(max-width:680px){.welcome{padding:16px;border-radius:16px;}.content{background:linear-gradient(180deg,rgba(220,234,255,.28),rgba(255,255,255,0) 250px);}}
+  /* Ajustes v2.3: catálogo mais compacto e ações lado a lado */
+  .product-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:nowrap;margin:0;flex-shrink:0}
+  .product-heading-actions .primary-btn,.product-heading-actions .secondary-btn{min-height:39px;padding:0 12px;font-size:12px;white-space:nowrap;flex:0 0 auto}
+  .product-form-panel,.table-panel{padding:18px}
+  .product-heading-actions .primary-btn{box-shadow:0 3px 10px rgba(35,96,190,.18)}
+  @media(max-width:680px){#page-produtos .page-heading{align-items:flex-start;gap:12px;flex-direction:column}.product-heading-actions{width:100%;justify-content:flex-start}.product-heading-actions .primary-btn,.product-heading-actions .secondary-btn{flex:1;padding:0 8px;font-size:11px}}
+  
+.product-selected{background:#edf5ff!important}.product-selected td{background:#edf5ff}.product-pick{display:inline-flex;vertical-align:middle;align-items:center;margin:0 9px 0 0;cursor:pointer}.product-pick input{width:19px;height:19px;margin:0;accent-color:#2869d8;cursor:pointer}.delete-selection{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 3px 2px;color:#6f7f95;font-size:11px}.delete-btn{border:0;background:#fff0f0;color:#c94d5b;border-radius:8px;padding:9px 13px;font-size:11px;font-weight:750}.delete-btn:disabled{opacity:.45;cursor:not-allowed}@media(max-width:480px){.delete-selection{align-items:stretch;flex-direction:column}.delete-selection .delete-btn{width:100%}}
+
+/* Identidade visual premium azul — versão 2.5 */
+.primary-btn,.secondary-btn,.save-btn,.delete-btn{border-radius:13px;min-height:44px;font-weight:800;letter-spacing:.05px;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;}
+.primary-btn{background:linear-gradient(135deg,#1765c9 0%,#0d438f 100%);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 14px rgba(12,64,137,.24),inset 0 1px 0 rgba(255,255,255,.24);}
+.primary-btn:hover{background:linear-gradient(135deg,#2379e5 0%,#124f9f 100%);box-shadow:0 8px 18px rgba(12,64,137,.30);transform:translateY(-1px);}
+.secondary-btn{background:linear-gradient(135deg,#fff 0%,#eaf2ff 100%);color:#174b91;border:1px solid #bfd3f1;box-shadow:0 3px 9px rgba(26,75,139,.08),inset 0 1px 0 #fff;}
+.secondary-btn:hover{background:linear-gradient(135deg,#f5f9ff 0%,#dceaff 100%);border-color:#8fb4e8;box-shadow:0 5px 12px rgba(26,75,139,.13);transform:translateY(-1px);}
+.nav-btn{border:1px solid transparent;border-radius:12px;transition:background .18s ease,color .18s ease,box-shadow .18s ease;}
+.nav-btn:hover{background:linear-gradient(110deg,#eaf3ff,#f8fbff);color:#174f9e;}
+.nav-btn.active{background:linear-gradient(115deg,#155db7 0%,#0b397c 100%);color:#fff;font-weight:800;box-shadow:0 5px 12px rgba(14,65,132,.20),inset 0 1px 0 rgba(255,255,255,.18);}
+.nav-btn.active .nav-icon{color:#fff;}
+.quick-action{border:1px solid #dce8f8;background:linear-gradient(120deg,#fff 0%,#f0f6ff 100%);box-shadow:0 3px 10px rgba(25,71,131,.06);padding:12px 11px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;}
+.quick-action:hover{background:linear-gradient(120deg,#f7faff 0%,#e4efff 100%);border-color:#b9d0f1;box-shadow:0 6px 14px rgba(25,71,131,.12);transform:translateY(-1px);}
+.quick-icon{background:linear-gradient(145deg,#2879df,#103f86)!important;color:#fff!important;border-radius:11px;box-shadow:0 4px 9px rgba(13,63,133,.20);}
+.quick-action>b{color:#2869bd;}
+.save-btn{background:linear-gradient(135deg,#1765c9 0%,#0d438f 100%);color:#fff;box-shadow:0 6px 14px rgba(12,64,137,.22);}
+.save-btn:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 8px 17px rgba(12,64,137,.27);}
+.save-btn:disabled{background:linear-gradient(135deg,#9bb8dc,#7898c2);color:#f5f8fc;box-shadow:none;}
+.delete-btn{background:linear-gradient(135deg,#fff7f7,#ffe9eb);border:1px solid #f2c9ce;color:#a93645;}
+.icon-btn,.mobile-menu{border:1px solid #d5e3f6;background:linear-gradient(135deg,#fff,#eaf2ff);color:#174b91;}
+button:focus-visible{outline:3px solid rgba(48,126,224,.35);outline-offset:2px;}
+button:active:not(:disabled){transform:translateY(1px);}
+@media(max-width:680px){.primary-btn,.secondary-btn,.save-btn{min-height:43px}.quick-action{padding:11px 9px}.nav-btn.active{box-shadow:0 4px 10px rgba(14,65,132,.16)}}
+</style>
+</head>
+<body>
+
+  <section class="login-shield" id="loginShield" aria-label="Acesso ao Lucro Fácil">
+    <div class="login-card">
+      <div class="login-logo">LF</div>
+      <h1 id="loginTitle">Acesso protegido</h1>
+      <p id="loginDescription">Crie um PIN numérico para proteger a abertura do Lucro Fácil neste dispositivo.</p>
+      <div id="setupFields">
+        <label for="newPin">Criar PIN (4 a 8 números)</label>
+        <input id="newPin" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="••••" />
+        <label for="confirmPin">Confirmar PIN</label>
+        <input id="confirmPin" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="••••" />
+      </div>
+      <div id="unlockFields" hidden>
+        <label for="savedPin">Digite seu PIN</label>
+        <input id="savedPin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" placeholder="••••" />
+      </div>
+      <button id="pinAction" type="button">Salvar PIN e entrar</button>
+      <p class="login-error" id="pinError" role="alert"></p>
+    </div>
+  </section>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Lucro Fácil - Início" data-page="inicio">
+        <span class="brand-mark">LF</span>
+        <span class="brand-copy"><strong>Lucro Fácil</strong><small>GESTÃO INTELIGENTE</small></span>
+      </a>
+      <div class="sidebar-label">MENU PRINCIPAL</div>
+      <nav class="nav-menu" aria-label="Menu principal">
+        <button class="nav-btn active" data-page="inicio"><span class="nav-icon">⌂</span>Início</button>
+        <button class="nav-btn" data-page="calculadora"><span class="nav-icon">％</span>Calculadora</button>
+        <button class="nav-btn" data-page="produtos"><span class="nav-icon">▦</span>Meus produtos</button>
+        <button class="nav-btn" data-page="historico"><span class="nav-icon">◷</span>Histórico</button>
+        <button class="nav-btn" data-page="relatorios"><span class="nav-icon">▥</span>Relatórios</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-icon">✦</span><strong>Venda com inteligência</strong><p>Conheça seus números antes de definir seus preços.</p></div>
+        <span class="version-label">LUCRO FÁCIL · VERSÃO 2.5</span>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+        <div class="topbar-title"><span class="eyebrow">SEU NEGÓCIO, SOB CONTROLE</span><strong id="topTitle">Visão geral</strong></div>
+        <div class="topbar-right"><span class="status-dot"></span><span>Seus dados ficam neste dispositivo</span></div>
+      </header>
+      <div class="content">
+        <section class="page active" id="page-inicio">
+          <div class="welcome-row"><div><span class="pill"><span class="pill-dot"></span> PAINEL DE CONTROLE</span><h1>Olá! Vamos cuidar dos seus <span>lucros?</span></h1><p class="muted">Uma visão simples para ajudar você a tomar decisões melhores.</p></div><button class="primary-btn" data-go="calculadora"><span>＋</span> Novo cálculo</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Cálculos realizados</span><span class="stat-icon blue">⌁</span></div><strong id="statCalculations">0</strong><small>no histórico deste dispositivo</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Produtos cadastrados</span><span class="stat-icon violet">▦</span></div><strong id="statProducts">0</strong><small>na sua lista de produtos</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Último preço calculado</span><span class="stat-icon green">↗</span></div><strong id="statLastPrice">R$ 0,00</strong><small>resultado mais recente</small></article>
+          </div>
+          <div class="home-grid">
+            <article class="panel quick-panel"><div class="panel-heading"><div><span class="section-kicker">COMECE POR AQUI</span><h2>Ferramentas rápidas</h2></div><span class="heading-symbol">✦</span></div><div class="quick-actions">
+              <button class="quick-action" data-go="calculadora"><span class="quick-icon blue">％</span><span><strong>Calcular preço</strong><small>Descubra quanto cobrar</small></span><b>›</b></button>
+              <button class="quick-action" data-go="produtos"><span class="quick-icon violet">▦</span><span><strong>Adicionar produto</strong><small>Organize seus produtos</small></span><b>›</b></button>
+              <button class="quick-action" data-go="historico"><span class="quick-icon green">◷</span><span><strong>Ver histórico</strong><small>Consulte seus cálculos</small></span><b>›</b></button>
+            </div></article>
+            <article class="panel info-panel"><span class="info-badge">DICA DO DIA</span><div class="bulb">✧</div><h2>Margem não é a mesma coisa que acréscimo.</h2><p>Uma margem de 40% significa que 40% do preço de venda será lucro, antes de outros custos não informados.</p><button class="text-btn" data-go="calculadora">Experimentar calculadora <span>→</span></button></article>
+          </div>
+          <article class="panel recent-panel"><div class="panel-heading"><div><span class="section-kicker">ACOMPANHAMENTO</span><h2>Atividade recente</h2></div><button class="text-btn" data-go="historico">Ver tudo →</button></div><div id="recentList" class="empty-state compact"><span>◷</span><strong>Nenhum cálculo por enquanto</strong><p>Seus cálculos recentes aparecerão aqui.</p></div></article>
+        </section>
+        <section class="page" id="page-calculadora">
+          <div class="page-heading"><div><span class="section-kicker">PRECIFICAÇÃO INTELIGENTE</span><h1>Calculadora de preços</h1><p class="muted">Encontre um preço de venda que faça sentido para seu negócio.</p></div></div>
+          <div class="calculator-layout">
+            <article class="panel form-panel"><div class="panel-heading"><div><h2>Dados do produto</h2><p class="muted small">Preencha os campos abaixo.</p></div><span class="step-tag">01 · DADOS</span></div>
+              <label for="productName">Nome / descrição do produto <span class="optional">opcional</span></label><input id="productName" type="text" placeholder="Ex.: Camisa branca masculina tamanho M" maxlength="120">
+              <div class="field-grid">
+                <div><label for="cost">Custo de compra (R$)</label><div class="input-wrap"><span>R$</span><input id="cost" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></div></div>
+                <div><label for="expenses">Despesas adicionais (R$)</label><div class="input-wrap"><span>R$</span><input id="expenses" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></div></div>
+              </div>
+              <label>Como deseja calcular?</label><div class="segmented" role="group" aria-label="Modo de cálculo"><button class="segment active" data-mode="margin">Margem de lucro</button><button class="segment" data-mode="markup">Acréscimo (markup)</button></div>
+              <div class="field-grid">
+                <div><label for="percentage" id="percentageLabel">Margem desejada (%)</label><div class="input-wrap percent-wrap"><input id="percentage" type="number" inputmode="decimal" min="0" max="99.99" step="0.01" placeholder="40"><span>%</span></div></div>
+                <div><label for="rounding">Arredondar preço</label><select id="rounding"><option value="none">Não arredondar</option><option value="cent">Duas casas decimais</option><option value="90">Final ,90</option><option value="99">Final ,99</option></select></div>
+              </div>
+              <div class="form-actions"><button class="primary-btn wide" id="calculateBtn">Calcular preço <span>→</span></button><button class="secondary-btn" id="clearBtn">Limpar</button></div>
+              <p class="form-note">Os resultados são estimativas com base apenas nos valores informados. Inclua impostos, taxas e demais custos para uma precificação mais completa.</p>
+            </article>
+            <article class="result-panel" id="resultPanel"><div class="result-top"><span class="result-label">RESULTADO DA PRECIFICAÇÃO</span><span class="result-check">✓</span></div><p class="result-caption">Preço de venda sugerido</p><strong class="big-price" id="salePrice">R$ 0,00</strong><div class="result-divider"></div><div class="result-line"><span>Custo total</span><strong id="totalCost">R$ 0,00</strong></div><div class="result-line"><span>Lucro estimado</span><strong class="profit-text" id="profit">R$ 0,00</strong></div><div class="result-line"><span>Margem sobre a venda</span><strong id="actualMargin">0,00%</strong></div><div class="result-line"><span>Acréscimo sobre o custo</span><strong id="actualMarkup">0,00%</strong></div><button class="save-btn" id="saveCalculation" disabled>＋ Salvar no histórico</button><p class="result-footnote" id="resultMessage">Preencha os dados e toque em calcular.</p></article>
+          </div>
+        </section>
+        <section class="page" id="page-produtos">
+          <div class="page-heading heading-with-action"><div><span class="section-kicker">SEU CATÁLOGO</span><h1>Meus produtos</h1><p class="muted">Guarde os custos e preços dos produtos que você vende.</p></div><div class="product-heading-actions"><button class="primary-btn" id="showProductForm">＋ Novo produto</button><button class="secondary-btn" id="toggleDeleteProducts">− Excluir produto</button></div></div>
+          <article class="panel product-form-panel" id="productFormPanel" hidden><div class="panel-heading"><h2>Cadastrar produto</h2><button class="icon-btn" id="closeProductForm" aria-label="Fechar">×</button></div><div class="field-grid three"><div><label for="newProductName">Nome do produto</label><input id="newProductName" type="text" placeholder="Nome do produto" maxlength="70"></div><div><label for="newProductCost">Custo total (R$)</label><input id="newProductCost" type="number" min="0" step="0.01" placeholder="0,00"></div><div><label for="newProductPrice">Preço de venda (R$)</label><input id="newProductPrice" type="number" min="0" step="0.01" placeholder="0,00"></div></div><div class="form-actions"><button class="primary-btn" id="addProductBtn">Salvar produto</button><button class="secondary-btn" id="cancelProductBtn">Cancelar</button></div></article>
+          <article class="panel table-panel"><div class="panel-heading"><div><h2>Produtos cadastrados</h2><p class="muted small" id="productCount">0 produtos</p></div><input class="search-input" id="productSearch" type="search" placeholder="Buscar produto..."></div><div id="productsList"></div></article>
+        </section>
+        <section class="page" id="page-historico">
+          <div class="page-heading heading-with-action"><div><span class="section-kicker">CONSULTAS ANTERIORES</span><h1>Histórico</h1><p class="muted">Acompanhe os preços que você já calculou.</p></div><button class="secondary-btn" id="clearHistoryBtn">Limpar histórico</button></div>
+          <article class="panel table-panel"><div class="panel-heading"><h2>Seus cálculos</h2><input class="search-input" id="historySearch" type="search" placeholder="Buscar cálculo..."></div><div id="historyList"></div></article>
+        </section>
+        <section class="page" id="page-relatorios">
+          <div class="page-heading report-page-heading"><div><span class="section-kicker">VISÃO DO NEGÓCIO</span><h1>Relatórios</h1><p class="muted">Resumo e detalhamento dos cálculos registrados neste dispositivo. No celular, use dois dedos para ampliar ou reduzir a visualização.</p></div></div>
+          <div class="stats-grid report-stats">
+            <article class="stat-card"><div class="stat-top"><span>Total de cálculos</span><span class="stat-icon blue">⌁</span></div><strong id="reportCalculations">0</strong></article>
+            <article class="stat-card"><div class="stat-top"><span>Produtos cadastrados</span><span class="stat-icon violet">▦</span></div><strong id="reportProducts">0</strong></article>
+            <article class="stat-card"><div class="stat-top"><span>Lucro estimado nos cálculos</span><span class="stat-icon green">↗</span></div><strong id="reportProfit">R$ 0,00</strong></article>
+          </div>
+          <article class="panel report-panel"><div class="panel-heading"><div><h2>Resumo de atividade</h2><p class="muted small">Dados acumulados do seu histórico.</p></div><button class="primary-btn no-print" id="printReport">Imprimir relatório A4 / PDF</button></div><div id="reportSummary" class="report-summary"></div></article>
+          <article class="panel report-detail-panel"><div class="panel-heading"><div><h2>Detalhamento dos produtos calculados</h2><p class="muted small">Cada linha representa um cálculo salvo no histórico.</p></div><span class="detail-count" id="reportDetailCount">0 registros</span></div><div id="reportDetails"></div></article>
+          <article class="panel backup-panel no-print"><div><h2>Cuide dos seus dados</h2><p class="muted">Exporte uma cópia dos seus produtos e do histórico para guardar em outro local.</p></div><div class="backup-actions"><button class="secondary-btn" id="exportBackup">Exportar backup</button><button class="secondary-btn" id="chooseImportBackup" type="button">Importar backup</button><input id="importBackup" type="file" accept=".json,application/json" hidden></div></article>
+        </section>
+      </div>
+      <footer class="app-footer">
+        <div class="footer-product">LUCRO FÁCIL <span>•</span> Ferramenta de apoio à precificação</div>
+        <div class="developer-credit"><span class="developer-mark">✦</span><span>Desenvolvedor:</span><strong>Leonardo Batista</strong></div>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const KEYS = { history: "lucroFacil_history_v2_1", products: "lucroFacil_products_v2_1" };
+  const money = (value) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(Number(value) || 0);
+  const percent = (value) => `${(Number(value) || 0).toFixed(2).replace(".", ",")}%`;
+  const read = (key) => { try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } };
+  const write = (key, data) => localStorage.setItem(key, JSON.stringify(data));
+  let history = read(KEYS.history), products = read(KEYS.products);
+  let mode = "margin", latestCalculation = null, deleteProductsMode = false, selectedProductIndex = null;
+  const safe = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const productName = (item) => String(item?.name || item?.description || "Produto sem descrição");
+  const dateLabel = (value) => { const d = new Date(value); return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString("pt-BR"); };
+  function toast(message) {
+    const el = $("toast"); el.textContent = message; el.classList.add("show");
+    clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+  function go(page) {
+    document.querySelectorAll(".page").forEach(el => el.classList.toggle("active", el.id === `page-${page}`));
+    document.querySelectorAll(".nav-btn").forEach(el => el.classList.toggle("active", el.dataset.page === page));
+    const titles = { inicio:"Visão geral", calculadora:"Calculadora de preços", produtos:"Meus produtos", historico:"Histórico", relatorios:"Relatórios" };
+    $("topTitle").textContent = titles[page] || "Lucro Fácil";
+    closeMobileMenu();
+    if (page === "inicio") renderHome();
+    if (page === "produtos") renderProducts();
+    if (page === "historico") renderHistory();
+    if (page === "relatorios") renderReports();
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+  document.querySelectorAll("[data-page]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); go(el.dataset.page); }));
+  document.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => go(el.dataset.go)));
+  const sidebar = $("sidebar"), sidebarBackdrop = $("sidebarBackdrop");
+  function closeMobileMenu() {
+    sidebar.classList.remove("open");
+    sidebarBackdrop.classList.remove("show");
+    $("mobileMenu").setAttribute("aria-expanded", "false");
+  }
+  function toggleMobileMenu() {
+    const willOpen = !sidebar.classList.contains("open");
+    sidebar.classList.toggle("open", willOpen);
+    sidebarBackdrop.classList.toggle("show", willOpen);
+    $("mobileMenu").setAttribute("aria-expanded", String(willOpen));
+  }
+  $("mobileMenu").setAttribute("aria-expanded", "false");
+  $("mobileMenu").addEventListener("click", toggleMobileMenu);
+  sidebarBackdrop.addEventListener("click", closeMobileMenu);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMobileMenu();
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 680) closeMobileMenu();
+  });
+
+  document.querySelectorAll(".segment").forEach(btn => btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll(".segment").forEach(b => b.classList.toggle("active", b === btn));
+    $("percentageLabel").textContent = mode === "margin" ? "Margem desejada (%)" : "Acréscimo desejado (%)";
+    clearResult();
+  }));
+  function clearResult() {
+    latestCalculation = null; $("resultPanel").classList.remove("has-result");
+    $("salePrice").textContent = money(0); $("totalCost").textContent = money(0);
+    $("profit").textContent = money(0); $("actualMargin").textContent = percent(0);
+    $("actualMarkup").textContent = percent(0); $("saveCalculation").disabled = true;
+    $("resultMessage").textContent = "Preencha os dados e toque em calcular.";
+  }
+  function roundPrice(price, rule) {
+    if (rule === "none") return price;
+    if (rule === "cent") return Math.round(price * 100) / 100;
+    const whole = Math.floor(price), cents = rule === "90" ? 0.90 : 0.99;
+    let result = whole + cents; if (result < price) result += 1; return result;
+  }
+  function calculate() {
+    const name = $("productName").value.trim();
+    const cost = Number($("cost").value), expenses = Number($("expenses").value || 0), pct = Number($("percentage").value);
+    if ($("cost").value === "" || !Number.isFinite(cost) || cost <= 0) return toast("Informe um custo de compra maior que zero.");
+    if (!Number.isFinite(expenses) || expenses < 0) return toast("Confira as despesas adicionais.");
+    if ($("percentage").value === "" || !Number.isFinite(pct) || pct < 0) return toast("Informe uma porcentagem válida.");
+    if (mode === "margin" && pct >= 100) return toast("A margem precisa ser menor que 100%.");
+    const total = cost + expenses;
+    const rawPrice = mode === "margin" ? total / (1 - pct / 100) : total * (1 + pct / 100);
+    if (!Number.isFinite(rawPrice) || rawPrice <= 0) return toast("Não foi possível calcular esse preço.");
+    const price = roundPrice(rawPrice, $("rounding").value), profit = price - total;
+    const margin = price > 0 ? profit / price * 100 : 0, markup = total > 0 ? profit / total * 100 : 0;
+    latestCalculation = { id: Date.now(), name: name || "Produto sem nome", description: name || "Produto sem nome", cost, expenses, total, percentage:pct, mode, price, profit, margin, markup, date:new Date().toISOString() };
+    $("salePrice").textContent = money(price); $("totalCost").textContent = money(total);
+    $("profit").textContent = money(profit); $("actualMargin").textContent = percent(margin);
+    $("actualMarkup").textContent = percent(markup); $("saveCalculation").disabled = false;
+    $("resultMessage").textContent = mode === "margin" ? "Cálculo feito com margem sobre o preço de venda." : "Cálculo feito aplicando acréscimo sobre o custo.";
+    $("resultPanel").classList.add("has-result");
+  }
+  $("calculateBtn").addEventListener("click", calculate);
+  $("clearBtn").addEventListener("click", () => { ["productName","cost","expenses","percentage"].forEach(id => $(id).value = ""); $("rounding").value = "none"; clearResult(); });
+  $("saveCalculation").addEventListener("click", () => {
+    if (!latestCalculation) return;
+    history.unshift(latestCalculation); history = history.slice(0, 500); write(KEYS.history, history);
+    toast("Cálculo salvo no histórico.");
+    ["productName","cost","expenses","percentage"].forEach(id => $(id).value = "");
+    $("rounding").value = "none";
+    clearResult();
+    renderHome();
+  });
+
+  function renderHome() {
+    $("statCalculations").textContent = history.length; $("statProducts").textContent = products.length;
+    $("statLastPrice").textContent = history.length ? money(history[0].price) : money(0);
+    const recent = history.slice(0,3);
+    $("recentList").innerHTML = recent.length ? `<div class="table-wrap"><table><thead><tr><th>PRODUTO / DESCRIÇÃO</th><th>PREÇO SUGERIDO</th><th>LUCRO</th></tr></thead><tbody>${recent.map(x=>`<tr><td><strong>${safe(productName(x))}</strong></td><td>${money(x.price)}</td><td>${money(x.profit)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty-state compact"><span>◷</span><strong>Nenhum cálculo por enquanto</strong><p>Seus cálculos recentes aparecerão aqui.</p></div>`;
+  }
+  function renderProducts() {
+    const q = $("productSearch").value.trim().toLowerCase();
+    const list = products.map((product, index) => ({ product, index })).filter(({product}) => String(product.name || "").toLowerCase().includes(q));
+    $("productCount").textContent = `${products.length} ${products.length === 1 ? "produto" : "produtos"}`;
+    const rows = list.map(({product:p,index}) => `<tr class="${selectedProductIndex === index ? "product-selected" : ""}"><td>${deleteProductsMode ? `<label class="product-pick"><input type="radio" name="productToDelete" value="${index}" ${selectedProductIndex === index ? "checked" : ""}><span></span></label>` : ""}<strong>${safe(p.name)}</strong></td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td>${money(p.price-p.cost)}</td></tr>`).join("");
+    $("productsList").innerHTML = list.length ? `<div class="table-wrap"><table><thead><tr><th>PRODUTO</th><th>CUSTO TOTAL</th><th>PREÇO DE VENDA</th><th>LUCRO</th></tr></thead><tbody>${rows}</tbody></table></div>${deleteProductsMode ? `<div class="delete-selection"><span>${selectedProductIndex === null ? "Nenhum produto selecionado" : `Selecionado: ${safe(productName(products[selectedProductIndex]))}`}</span><button class="delete-btn" id="confirmDeleteProduct" ${selectedProductIndex === null ? "disabled" : ""}>Excluir selecionado</button></div>` : ""}` : `<div class="table-empty">${products.length ? "Nenhum produto encontrado." : "Você ainda não cadastrou produtos."}</div>`;
+    document.querySelectorAll('input[name="productToDelete"]').forEach(input => input.addEventListener("change", () => { selectedProductIndex = Number(input.value); renderProducts(); }));
+    const confirmButton = $("confirmDeleteProduct");
+    if (confirmButton) confirmButton.addEventListener("click", () => {
+      if (!Number.isInteger(selectedProductIndex) || !products[selectedProductIndex]) return toast("Selecione um produto da lista.");
+      const item = products[selectedProductIndex];
+      if (!confirm(`Deseja excluir somente o produto “${productName(item)}”? Os cálculos já salvos no histórico serão mantidos.`)) return;
+      products.splice(selectedProductIndex, 1);
+      selectedProductIndex = null;
+      write(KEYS.products, products);
+      renderProducts(); renderHome(); renderReports();
+      toast("Produto excluído da lista. O histórico foi mantido.");
+    });
+  }
+  $("toggleDeleteProducts").addEventListener("click", () => { deleteProductsMode=!deleteProductsMode; selectedProductIndex=null; $("toggleDeleteProducts").textContent=deleteProductsMode ? "Cancelar exclusão" : "− Excluir produto"; renderProducts(); if(deleteProductsMode){ $("productsList").scrollIntoView({behavior:"smooth",block:"center"}); toast(products.length ? "Marque um produto e toque em Excluir selecionado." : "Não há produtos cadastrados."); } });
+  $("showProductForm").addEventListener("click", () => { $("productFormPanel").hidden = false; $("newProductName").focus(); });
+  function closeProductForm(){ $("productFormPanel").hidden = true; ["newProductName","newProductCost","newProductPrice"].forEach(id=>$(id).value=""); }
+  $("closeProductForm").addEventListener("click",closeProductForm); $("cancelProductBtn").addEventListener("click",closeProductForm);
+  $("addProductBtn").addEventListener("click", () => {
+    const name=$("newProductName").value.trim(), cost=Number($("newProductCost").value), price=Number($("newProductPrice").value);
+    if(!name) return toast("Informe o nome do produto.");
+    if($("newProductCost").value==="" || !Number.isFinite(cost) || cost<0) return toast("Informe um custo válido.");
+    if($("newProductPrice").value==="" || !Number.isFinite(price) || price<0) return toast("Informe um preço válido.");
+    products.unshift({id:Date.now(),name,cost,price}); write(KEYS.products,products); closeProductForm(); renderProducts(); renderHome(); toast("Produto cadastrado com sucesso.");
+  });
+  $("productSearch").addEventListener("input",() => { selectedProductIndex=null; renderProducts(); });
+
+  function renderHistory() {
+    const q=$("historySearch").value.trim().toLowerCase(), list=history.filter(x=>productName(x).toLowerCase().includes(q));
+    $("historyList").innerHTML = list.length ? `<div class="table-wrap"><table><thead><tr><th>DATA</th><th>PRODUTO / DESCRIÇÃO</th><th>CUSTO TOTAL</th><th>PREÇO SUGERIDO</th><th>LUCRO</th></tr></thead><tbody>${list.map(x=>`<tr><td>${dateLabel(x.date)}</td><td><strong>${safe(productName(x))}</strong></td><td>${money(x.total ?? ((Number(x.cost)||0)+(Number(x.expenses)||0)))}</td><td>${money(x.price)}</td><td>${money(x.profit)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="table-empty">Nenhum cálculo encontrado.</div>`;
+  }
+  $("historySearch").addEventListener("input",renderHistory);
+  $("clearHistoryBtn").addEventListener("click",()=>{if(!history.length)return toast("O histórico já está vazio.");if(confirm("Deseja apagar todo o histórico de cálculos? Esta ação não pode ser desfeita.")){history=[];write(KEYS.history,history);renderHistory();renderHome();toast("Histórico apagado.");}});
+
+  function renderReports() {
+    const totalProfit=history.reduce((sum,x)=>sum+(Number(x.profit)||0),0);
+    $("reportCalculations").textContent=history.length; $("reportProducts").textContent=products.length; $("reportProfit").textContent=money(totalProfit);
+    $("reportSummary").innerHTML=`<div class="summary-tile"><span>Cálculos registrados</span><strong>${history.length}</strong></div><div class="summary-tile"><span>Produtos cadastrados</span><strong>${products.length}</strong></div><div class="summary-tile"><span>Soma dos lucros estimados</span><strong>${money(totalProfit)}</strong></div><div class="summary-tile"><span>Último cálculo</span><strong>${history.length?dateLabel(history[0].date):"—"}</strong></div>`;
+    $("reportDetailCount").textContent = `${history.length} ${history.length === 1 ? "registro" : "registros"}`;
+    $("reportDetails").innerHTML = history.length ? `<div class="table-wrap report-table-wrap"><table class="report-detail-table"><thead><tr><th>DATA</th><th>PRODUTO / DESCRIÇÃO</th><th>CUSTO COMPRA</th><th>DESPESAS</th><th>CUSTO TOTAL</th><th>PREÇO SUGERIDO</th><th>LUCRO</th><th>MÉTODO</th></tr></thead><tbody>${history.map(x=>`<tr><td>${dateLabel(x.date)}</td><td><strong>${safe(productName(x))}</strong></td><td>${money(x.cost)}</td><td>${money(x.expenses)}</td><td>${money(x.total ?? ((Number(x.cost)||0)+(Number(x.expenses)||0)))}</td><td>${money(x.price)}</td><td class="report-profit">${money(x.profit)}</td><td>${x.mode === "markup" ? "Markup" : "Margem"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="table-empty">Nenhum cálculo salvo ainda. Depois de calcular um produto, toque em “Salvar no histórico” para ele aparecer neste relatório.</div>`;
+  }
+  $("printReport").addEventListener("click",()=>window.print());
+  $("exportBackup").addEventListener("click",()=>{
+    const data={app:"Lucro Fácil",version:2.3,exportedAt:new Date().toISOString(),products,history};
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Lucro_Facil_Backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Backup exportado.");
+  });
+  $("chooseImportBackup").addEventListener("click",()=>{ toast("Escolha o arquivo de backup do Lucro Fácil."); $("importBackup").click(); });
+  $("importBackup").addEventListener("change",async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{const data=JSON.parse(await file.text());if(!Array.isArray(data.products)||!Array.isArray(data.history))throw new Error("Formato inválido");
+      if(!confirm("Atenção: importar este backup substituirá os produtos e o histórico atuais deste aparelho. Deseja continuar?"))return;
+      products=data.products;history=data.history;write(KEYS.products,products);write(KEYS.history,history);renderHome();renderReports();toast("Backup importado com sucesso.");
+    }catch(err){toast("Não foi possível importar esse arquivo.");}finally{e.target.value="";}
+  });
+  renderHome(); clearResult();
+})();
+  </script>
+
+<script>
+(() => {
+  "use strict";
+  const KEY = "lucroFacil_pin_sha256_v2_1";
+  const $ = id => document.getElementById(id);
+  const shield = $("loginShield");
+  const hasPin = !!localStorage.getItem(KEY);
+  $("setupFields").hidden = hasPin;
+  $("unlockFields").hidden = !hasPin;
+  if (hasPin) {
+    $("loginTitle").textContent = "Bem-vindo de volta";
+    $("loginDescription").textContent = "Digite seu PIN para acessar o Lucro Fácil.";
+    $("pinAction").textContent = "Entrar no aplicativo";
+  }
+  async function digest(value) {
+    const bytes = new TextEncoder().encode(value);
+    if (globalThis.crypto && crypto.subtle) {
+      const hash = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,"0")).join("");
+    }
+    // Fallback for older local browser contexts; this is an access deterrent, not strong encryption.
+    let h = 2166136261;
+    for (const b of bytes) { h ^= b; h = Math.imul(h, 16777619); }
+    return "fallback-" + (h >>> 0).toString(16);
+  }
+  $("pinAction").addEventListener("click", async () => {
+    const error = $("pinError"); error.textContent = "";
+    if (!hasPin) {
+      const pin = $("newPin").value;
+      const confirm = $("confirmPin").value;
+      if (!/^\d{4,8}$/.test(pin)) { error.textContent = "Use de 4 a 8 números no PIN."; return; }
+      if (pin !== confirm) { error.textContent = "Os PINs não conferem. Digite novamente."; return; }
+      localStorage.setItem(KEY, await digest(pin));
+      shield.remove();
+      return;
+    }
+    const pin = $("savedPin").value;
+    if (!/^\d{4,8}$/.test(pin)) { error.textContent = "Digite seu PIN de 4 a 8 números."; return; }
+    if (await digest(pin) !== localStorage.getItem(KEY)) { error.textContent = "PIN incorreto. Tente novamente."; $("savedPin").value = ""; $("savedPin").focus(); return; }
+    shield.remove();
+  });
+  const target = hasPin ? $("savedPin") : $("newPin");
+  target.focus();
+  ["newPin","confirmPin","savedPin"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") $("pinAction").click(); }));
+})();
+</script>
+
+
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("service_worker.js").catch(err => console.warn("Service Worker não registrado:", err));
+  });
+}
+</script>
+
+</body>
+</html>

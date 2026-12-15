@@ -1,0 +1,17 @@
+LUCRO FÁCIL — PACOTE PWA
+
+Arquivos para publicar no Firebase Hosting:
+- index.html
+- manifest.json
+- service_worker.js
+- icon-192.png
+- icon-512.png
+
+Identidade aprovada:
+Título: Lucro Fácil
+Subtítulo: Gestão inteligente de preços
+Frase: Calcule melhor. Venda com inteligência.
+
+O arquivo original Lucro_Facil_v2.5_Azul_Premium.html foi preservado como referência.
+A publicação deve usar o conteúdo desta pasta (index.html como página inicial).
+O Service Worker exige HTTPS ou localhost para funcionar.
